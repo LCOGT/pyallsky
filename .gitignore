@@ -5,3 +5,4 @@
 build
 dist
 pyallsky.egg-info
+test/frames/

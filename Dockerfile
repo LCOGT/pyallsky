@@ -7,7 +7,7 @@ COPY setup.py ./
 COPY ./pyallsky/ ./pyallsky
 COPY ./bin ./bin
 
-RUN python setup.py install
+RUN pip install --no-cache-dir .
 
 # disable buffering so that logs are rendered to stdout asap
 ENV PYTHONUNBUFFERED=1

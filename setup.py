@@ -14,7 +14,6 @@ setup(
     python_requires = '>=3.10',
     install_requires = [
         'colour-demosaicing~=0.2.5',
-        'matplotlib~=3.9.0',
         'daemonize~=2.5.0',
         'fitsio~=1.2.4',
         'numpy<2',

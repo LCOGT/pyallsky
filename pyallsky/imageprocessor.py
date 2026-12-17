@@ -63,7 +63,9 @@ class AllSkyImageProcessor(object):
         if dark:
             darkdata = numpy.frombuffer(dark.data, dtype=numpy.uint16)
             darkdata = darkdata.reshape((480, 640))
-            data = data - darkdata
+            # uint16 subtraction wraps where noise puts the dark above the
+            # light frame, which turns those pixels near-saturated
+            data = numpy.clip(data.astype(numpy.int32) - darkdata, 0, None).astype(numpy.uint16)
 
         # debayer for color ccd
         if device_config.debayer:
